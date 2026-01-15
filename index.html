@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXI AI - Savings Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Banner consiglio PC -->
+        <div class="pc-recommendation-banner">
+            <p>💻 Per un'esperienza ottimale, ti consigliamo di utilizzare questa applicazione su computer desktop</p>
+        </div>
+        
+        <!-- Header -->
+        <header>
+            <div class="header-content">
+                <h1><span class="luxi-text">LUXI</span></h1>
+            </div>
+            <div class="developer-credit">
+                <span>developed by D.T.</span>
+            </div>
+            <div class="language-selector">
+                <select id="languageSelect" class="language-dropdown">
+                    <option value="it" selected>🇮🇹 Italiano</option>
+                    <option value="en">🇬🇧 English (UK)</option>
+                </select>
+            </div>
+        </header>
+
+        <!-- Dashboard principale -->
+        <div class="main-content">
+            <!-- Savings Form -->
+            <section class="card form-card">
+                <div class="card-header">
+                    <h2>💵 Monthly Savings</h2>
+                </div>
+                <form id="savingForm">
+                    <!-- Group Savings -->
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="groupSaving"> 
+                            <span><strong>Group Savings</strong></span>
+                        </label>
+                    </div>
+                    
+                    <div id="groupFields" class="group-fields-container" style="display: none;">
+                        <div class="form-group">
+                            <label for="investorNames">👥 Savers</label>
+                            <input type="text" id="investorNames" value="" placeholder="Enter names separated by comma">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group form-group-half">
+                                <label for="peopleCount">People</label>
+                                <input type="number" id="peopleCount" min="1" value="" placeholder="Number of people" title="Enter the number of people">
+                            </div>
+                            <div class="form-group form-group-half">
+                                <label for="perPersonAmount">Per Person (€)</label>
+                                <input type="number" id="perPersonAmount" min="0" step="0.01" value="" placeholder="Amount per person" title="Enter the amount per person in euros">
+                            </div>
+                        </div>
+                        <div class="calculated-total-box">
+                            <span class="calculated-label">Monthly Total</span>
+                            <span class="calculated-total" id="calculatedTotal">€0.00</span>
+                        </div>
+                    </div>
+                    
+                    <div id="individualFields" class="individual-fields-container">
+                        <div class="form-group">
+                            <label for="monthlySaving">Monthly Savings (€)</label>
+                            <input type="number" id="monthlySaving" min="0" step="0.01" placeholder="500" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="yearsCount">📅 Number of Years</label>
+                        <input type="number" id="yearsCount" min="1" max="100" step="1" value="" placeholder="Number of years" title="Enter the number of years to calculate total savings" required>
+                        <small class="field-note">Enter the number of years to calculate total savings</small>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Risultato -->
+            <section class="card result-card">
+                <div class="card-header">
+                    <h2>🔮 Total Savings</h2>
+                    <span class="card-badge future">Future</span>
+                </div>
+                <div class="result-content">
+                    <div class="result-main">
+                        <div class="result-icon">💰</div>
+                        <div class="result-amount" id="totalSaved">€0.00</div>
+                        <div class="result-label">Total Saved</div>
+                    </div>
+                    <div class="result-details">
+                        <div class="result-detail-item">
+                            <span class="detail-label">Monthly Savings:</span>
+                            <span class="detail-value" id="monthlySavingDisplay">€0.00</span>
+                        </div>
+                        <div class="result-detail-item">
+                            <span class="detail-label">Months:</span>
+                            <span class="detail-value" id="monthsDisplay">0 months</span>
+                        </div>
+                        <div class="result-detail-item">
+                            <span class="detail-label">Years:</span>
+                            <span class="detail-value" id="yearsDisplay">0 years</span>
+                        </div>
+                    </div>
+                    <div class="result-info">
+                        <p>📌 Calculation based on continuous monthly savings for <strong id="yearsInfo">0</strong> years (<strong id="monthsInfo">0</strong> months) without return.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Convertitore Valuta EUR/USD -->
+            <section class="card currency-converter-card">
+                <div class="card-header">
+                    <h2>💱 Currency Converter</h2>
+                    <span class="card-badge converter">EUR ↔ USD</span>
+                </div>
+                <div class="converter-content">
+                    <div class="converter-row">
+                        <div class="converter-group">
+                            <label for="eurAmount">💶 Euro (EUR)</label>
+                            <div class="converter-input-wrapper">
+                                <input type="number" id="eurAmount" min="0" step="0.01" placeholder="0.00" value="0">
+                                <span class="currency-symbol">€</span>
+                            </div>
+                        </div>
+                        <div class="converter-arrow">⇄</div>
+                        <div class="converter-group">
+                            <label for="usdAmount">💵 Dollars (USD)</label>
+                            <div class="converter-input-wrapper">
+                                <input type="number" id="usdAmount" min="0" step="0.01" placeholder="0.00" value="0" readonly>
+                                <span class="currency-symbol">$</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="converter-info">
+                        <div class="exchange-rate-info">
+                            <span class="rate-label">Exchange Rate:</span>
+                            <span class="rate-value" id="exchangeRate">1 EUR = $1.08</span>
+                            <span class="rate-update-indicator" id="rateUpdateIndicator" title="Automatic update every 5 minutes">🔄</span>
+                            <button type="button" class="btn-update-rate" id="updateRateBtn">🔄 Update</button>
+                            <span class="rate-last-update" id="rateLastUpdate"></span>
+                        </div>
+                        <div class="converter-quick-actions">
+                            <button type="button" class="btn-quick-convert" data-amount="100">€100</button>
+                            <button type="button" class="btn-quick-convert" data-amount="500">€500</button>
+                            <button type="button" class="btn-quick-convert" data-amount="1000">€1,000</button>
+                            <button type="button" class="btn-quick-convert" data-amount="5000">€5,000</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Sezione Bot di Investimento in Borsa -->
+        <section class="card investment-bot-card" id="investmentBotCard">
+            <div class="card-header">
+                <h2>🤖 Stock Investment Bot</h2>
+                <span class="card-badge bot">AI Trading</span>
+            </div>
+            <div class="investment-bot-content">
+                <div class="bot-intro">
+                    <p>💡 Fill in your investment details below and the AI bot will generate comprehensive analysis, detailed projections, personalized recommendations, and visual charts to help you make informed investment decisions.</p>
+                </div>
+                <div class="growth-corporation-info">
+                    <p id="growthCorporationDescription">Portafoglio di crescita basato su società tecnologiche leader come Apple, Microsoft, Amazon, Alphabet (Google), Tesla, Nvidia e altre aziende con forte potenziale di crescita. Focus su innovazione tecnologica e espansione di mercato.</p>
+                </div>
+                
+                <div class="bot-clock-container">
+                    <div class="bot-clock-label">🕐 Local Time</div>
+                    <div class="bot-clock" id="botClock">--:--:--</div>
+                    <div class="bot-timezone" id="botTimezone"></div>
+                </div>
+                
+                <form id="investmentForm" class="investment-form">
+                    <div class="form-row">
+                        <div class="form-group form-group-half">
+                            <label for="investmentAmount">💰 Monthly Investment (€)</label>
+                            <input type="number" id="investmentAmount" min="0" step="0.01" value="" placeholder="Monthly amount" title="Enter the monthly amount to invest (any amount)" autocomplete="off" required>
+                        </div>
+                        <div class="form-group form-group-half">
+                            <label for="investmentYears">📅 Investment Years</label>
+                            <input type="number" id="investmentYears" min="1" max="30" step="1" value="" placeholder="Number of years" title="Enter the number of years for the investment" autocomplete="off" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="riskProfile">⚖️ Risk Profile</label>
+                        <select id="riskProfile" class="risk-select">
+                            <option value="conservative">Conservative (3-5% annual)</option>
+                            <option value="moderate" selected>Moderate (5-7% annual)</option>
+                            <option value="aggressive">Aggressive (7-10% annual)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="investmentStrategy">📊 Investment Strategy</label>
+                        <select id="investmentStrategy" class="strategy-select">
+                            <option value="dca">Dollar Cost Averaging (DCA)</option>
+                            <option value="lump" selected>Lump Sum Investment</option>
+                            <option value="monthly">Monthly Investment</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="companyStock">🏢 Stock Company</label>
+                        <select id="companyStock" class="company-select">
+                            <option value="growth" selected>Growth - Growth Stocks</option>
+                        </select>
+                    </div>
+                
+                    <button type="submit" class="btn-primary">
+                        <span>📈</span> Analyze Investment
+                    </button>
+                </form>
+
+                <div id="investmentResults" class="investment-results" style="display: none;">
+                    <!-- Growth Market Advice Box - Top Right Corner -->
+                    <div class="growth-advice-box" id="growthAdviceBox">
+                        <div class="advice-box-header">
+                            <svg class="advice-status-indicator" id="adviceStatusIndicator" width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <filter id="glow">
+                                        <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+                                        <feMerge>
+                                            <feMergeNode in="coloredBlur"/>
+                                            <feMergeNode in="SourceGraphic"/>
+                                        </feMerge>
+                                    </filter>
+                                </defs>
+                                <path d="M12 2C8.13 2 5 5.13 5 9C5 11.38 6.19 13.47 8 14.74V17C8 17.55 8.45 18 9 18H15C15.55 18 16 17.55 16 17V14.74C17.81 13.47 19 11.38 19 9C19 5.13 15.87 2 12 2Z" fill="#FFD700" filter="url(#glow)"/>
+                                <path d="M9 21H15C15.55 21 16 20.55 16 20V19H8V20C8 20.55 8.45 21 9 21Z" fill="#FFD700"/>
+                                <path d="M12 1C12.55 1 13 1.45 13 2V3C13 3.55 12.55 4 12 4C11.45 4 11 3.55 11 3V2C11 1.45 11.45 1 12 1Z" fill="#FFA500"/>
+                                <circle cx="12" cy="9" r="1.5" fill="#FFFFFF" opacity="0.9"/>
+                            </svg>
+                        </div>
+                        <div class="advice-box-content">
+                            <div class="advice-main-text" id="adviceMainText">No advice available at the moment</div>
+                        </div>
+                    </div>
+
+                    <div class="results-header">
+                        <h3>📊 Simulation Results</h3>
+                        <div class="company-info" id="companyInfo"></div>
+                    </div>
+
+                    <div class="investment-summary">
+                        <div class="summary-item">
+                            <span class="summary-label">Monthly Investment:</span>
+                            <span class="summary-value" id="monthlyInvestment">€0.00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Final Capital:</span>
+                            <span class="summary-value highlight-value" id="finalCapital">€0.00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Total Gain:</span>
+                            <span class="summary-value profit" id="totalGain">€0.00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Return %:</span>
+                            <span class="summary-value profit" id="returnPercentage">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="bot-recommendations">
+                        <h4>💡 Bot Recommendations</h4>
+                        <div id="botMessages" class="bot-messages"></div>
+                    </div>
+
+                    <div class="investment-breakdown">
+                        <h4>📋 Investment Breakdown</h4>
+                        <div id="investmentBreakdown" class="breakdown-grid"></div>
+                    </div>
+
+                    <div class="projection-chart">
+                        <h4>📈 Time Projection - Elliott Waves</h4>
+                        <div id="projectionChart" class="chart-container">
+                            <div class="elliott-wave-container">
+                                <svg id="elliottWaveChart" class="elliott-wave-svg"></svg>
+                                <div class="wave-controls">
+                                    <input type="range" id="waveTimeSlider" min="0" max="100" value="0" class="wave-slider">
+                                    <div class="wave-time-info">
+                                        <div class="wave-info-row">
+                                            <span id="waveTimeLabel">Year: 0</span>
+                                            <span id="waveChangeLabel">Change: 0%</span>
+                                        </div>
+                                        <div class="wave-info-row">
+                                            <span id="waveInvestedLabel">Invested: €0.00</span>
+                                            <span id="waveGainLabel">Gain: €0.00</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="company-chart-section">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                            <h4>📊 Original Chart - Growth Corporation</h4>
+                            <span class="chart-update-indicator" id="growthChartUpdateIndicator" title="Automatic update every 2 minutes">🔄</span>
+                            <span class="chart-last-update" id="growthChartLastUpdate"></span>
+                        </div>
+                        <div id="companyChart" class="chart-container">
+                            <div class="company-chart-container">
+                                <svg id="growthCompanyChart" class="company-chart-svg"></svg>
+                                <div class="company-chart-controls">
+                                    <input type="range" id="companyTimeSlider" min="0" max="100" value="0" class="company-slider">
+                                    <div class="company-time-info">
+                                        <div class="company-info-row">
+                                            <span id="companyMonthLabel">Month: January</span>
+                                            <span id="companyPriceLabel">Price: €0.00</span>
+                                        </div>
+                                        <div class="company-info-row">
+                                            <span id="companyOpenLabel">Open: €0.00</span>
+                                            <span id="companyCloseLabel">Close: €0.00</span>
+                                        </div>
+                                        <div class="company-info-row">
+                                            <span id="companyHighLabel">High: €0.00</span>
+                                            <span class="company-low-label" id="companyLowLabel">Low: €0.00</span>
+                                        </div>
+                                        <div class="company-info-row">
+                                            <span id="companyVolumeLabel">Volume: 0</span>
+                                            <span id="companyChangeLabel">Change: 0%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="company-chart-info">
+                                    <div class="company-stats">
+                                        <div class="stat-item">
+                                            <span class="stat-label">Current Price:</span>
+                                            <span class="stat-value" id="currentPrice">€0.00</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-label">24h Change:</span>
+                                            <span class="stat-value" id="dailyChange">0%</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-label">Volume:</span>
+                                            <span class="stat-value" id="volume">0</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-label">Market Cap:</span>
+                                            <span class="stat-value" id="marketCap">€0.00</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Individual Savings per Person Section -->
+        <div class="individual-savers-section" id="individualSaversSection" style="display: none;">
+            <h2 class="section-title">💼 Individual Savings</h2>
+            <div class="savers-grid">
+                <div class="saver-card" id="saverCard1">
+                    <div class="saver-card-header">
+                        <div class="saver-avatar">👤</div>
+                        <div class="saver-name" id="saverName1"></div>
+                    </div>
+                    <div class="saver-content">
+                        <div class="saver-amount-main">
+                            <div class="saver-amount-label">Total Saved</div>
+                            <div class="saver-amount-value" id="saverTotal1">€0.00</div>
+                        </div>
+                        <div class="saver-details">
+                            <div class="saver-detail-row">
+                                <span class="saver-detail-label">Monthly:</span>
+                                <span class="saver-detail-value" id="saverMonthly1">€0.00</span>
+                            </div>
+                            <div class="saver-detail-row">
+                                <span class="saver-detail-label">In 1 year:</span>
+                                <span class="saver-detail-value" id="saver1Year1">€0.00</span>
+                            </div>
+                            <div class="saver-detail-row">
+                                <span class="saver-detail-label">In 3 years:</span>
+                                <span class="saver-detail-value" id="saver3Years1">€0.00</span>
+                            </div>
+                            <div class="saver-detail-row highlight">
+                                <span class="saver-detail-label">In 5 years:</span>
+                                <span class="saver-detail-value highlight" id="saver5Years1">€0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="saver-card" id="saverCard2">
+                    <div class="saver-card-header">
+                        <div class="saver-avatar">👤</div>
+                        <div class="saver-name" id="saverName2"></div>
+                    </div>
+                    <div class="saver-content">
+                        <div class="saver-amount-main">
+                            <div class="saver-amount-label">Total Saved</div>
+                            <div class="saver-amount-value" id="saverTotal2">€0.00</div>
+                        </div>
+                        <div class="saver-details">
+                            <div class="saver-detail-row">
+                                <span class="saver-detail-label">Monthly:</span>
+                                <span class="saver-detail-value" id="saverMonthly2">€0.00</span>
+                            </div>
+                            <div class="saver-detail-row">
+                                <span class="saver-detail-label">In 1 year:</span>
+                                <span class="saver-detail-value" id="saver1Year2">€0.00</span>
+                            </div>
+                            <div class="saver-detail-row">
+                                <span class="saver-detail-label">In 3 years:</span>
+                                <span class="saver-detail-value" id="saver3Years2">€0.00</span>
+                            </div>
+                            <div class="saver-detail-row highlight">
+                                <span class="saver-detail-label">In 5 years:</span>
+                                <span class="saver-detail-value highlight" id="saver5Years2">€0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="saver-card" id="saverCard3">
+                    <div class="saver-card-header">
+                        <div class="saver-avatar">👤</div>
+                        <div class="saver-name" id="saverName3"></div>
+                    </div>
+                    <div class="saver-content">
+                        <div class="saver-amount-main">
+                            <div class="saver-amount-label">Total Saved</div>
+                            <div class="saver-amount-value" id="saverTotal3">€0.00</div>
+                        </div>
+                        <div class="saver-details">
+                            <div class="saver-detail-row">
+                                <span class="saver-detail-label">Monthly:</span>
+                                <span class="saver-detail-value" id="saverMonthly3">€0.00</span>
+                            </div>
+                            <div class="saver-detail-row">
+                                <span class="saver-detail-label">In 1 year:</span>
+                                <span class="saver-detail-value" id="saver1Year3">€0.00</span>
+                            </div>
+                            <div class="saver-detail-row">
+                                <span class="saver-detail-label">In 3 years:</span>
+                                <span class="saver-detail-value" id="saver3Years3">€0.00</span>
+                            </div>
+                            <div class="saver-detail-row highlight">
+                                <span class="saver-detail-label">In 5 years:</span>
+                                <span class="saver-detail-value highlight" id="saver5Years3">€0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="saver-card" id="saverCard4">
+                    <div class="saver-card-header">
+                        <div class="saver-avatar">👤</div>
+                        <div class="saver-name" id="saverName4"></div>
+                    </div>
+                    <div class="saver-content">
+                        <div class="saver-amount-main">
+                            <div class="saver-amount-label">Total Saved</div>
+                            <div class="saver-amount-value" id="saverTotal4">€0.00</div>
+                        </div>
+                        <div class="saver-details">
+                            <div class="saver-detail-row">
+                                <span class="saver-detail-label">Monthly:</span>
+                                <span class="saver-detail-value" id="saverMonthly4">€0.00</span>
+                            </div>
+                            <div class="saver-detail-row">
+                                <span class="saver-detail-label">In 1 year:</span>
+                                <span class="saver-detail-value" id="saver1Year4">€0.00</span>
+                            </div>
+                            <div class="saver-detail-row">
+                                <span class="saver-detail-label">In 3 years:</span>
+                                <span class="saver-detail-value" id="saver3Years4">€0.00</span>
+                            </div>
+                            <div class="saver-detail-row highlight">
+                                <span class="saver-detail-label">In 5 years:</span>
+                                <span class="saver-detail-value highlight" id="saver5Years4">€0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progressive Savings up to 5 Years Section -->
+        <section class="card timeline-card" id="timelineCard" style="display: none;">
+            <div class="card-header">
+                <h2>📅 Progressive Savings up to 5 Years</h2>
+                <span class="card-badge timeline">Timeline</span>
+            </div>
+            <div class="timeline-content">
+                <div class="timeline-description">
+                    <p>💼 Total savings of all investors</p>
+                </div>
+                <div class="timeline-grid" id="timelineGrid">
+                    <!-- Year cards will be generated dynamically -->
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
